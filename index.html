@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎯 TET 1 MCQ QUIZ 01 | Dark Green & Gold 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+ --navy:#581b2b;--blue:#7a263c;--teal:#a33b53;--gold:#d4a72c;
+ --bg:#f8f1f2;--ink:#3b2029;--cream:#fffdf5;
+ --green-dark:#350e1b;--green-mid:#70263c;--gold-light:#f6df91;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Hind Vadodara',sans-serif;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+input{-webkit-user-select:auto;-moz-user-select:auto;-ms-user-select:auto;user-select:auto}
+body{
+ min-height:100vh;
+ background:
+  radial-gradient(circle at 12% 8%,#eedde2 0,transparent 32%),
+  radial-gradient(circle at 88% 90%,#f7e9bd 0,transparent 30%),
+  linear-gradient(135deg,#f5e9ec,#f8f5e9 55%,#f0e2e6);
+ padding:22px;color:var(--ink);display:flex;justify-content:center;align-items:center
+}
+.container{
+ width:100%;max-width:880px;background:var(--cream);border-radius:26px;overflow:hidden;
+ box-shadow:0 18px 0 #350e1b14,0 28px 65px #350e1b30;
+ border:2px solid #d8c27a;position:relative
+}
+.container:before{content:"";display:block;height:7px;background:linear-gradient(90deg,#641d31,#d4a72c,#f4dc8a,#7a263c)}
+.header{
+ background:linear-gradient(135deg,#3b101e 0%,#81283f 54%,#a13b53 100%);
+ color:#fff;text-align:center;padding:28px 18px 26px;position:relative;isolation:isolate;
+ box-shadow:inset 0 -5px 0 #d4a72c
+}
+.header:before,.header:after{content:"✦";position:absolute;color:#f6df91;font-size:34px;opacity:.55;top:18px}
+.header:before{left:22px}.header:after{right:22px}
+.header h1{font-size:clamp(22px,4vw,31px);line-height:1.35;text-shadow:0 3px 0 #290b16,0 5px 12px #0006}
+.header p{opacity:.96;margin-top:7px;font-size:15px;color:#f7edc9}
+.creator{
+ display:inline-block;margin-top:13px;padding:7px 17px;border-radius:30px;
+ background:linear-gradient(180deg,#f8e7a8,#d4a72c);color:#3b2029;
+ border:1px solid #fff0b8;font-size:14px;font-weight:700;
+ box-shadow:0 4px 0 #8b6819,0 7px 14px #0003
+}
+.content{padding:clamp(18px,4vw,34px)}
+.info{
+ background:linear-gradient(145deg,#f4f8ef,#fff9e8);border:1px solid #d8c27a;
+ border-left:6px solid var(--gold);padding:16px 19px;border-radius:15px;
+ line-height:1.9;margin-bottom:23px;box-shadow:0 5px 0 #d8c27a45,0 9px 18px #3b20290d
+}
+.info strong{color:#81283f}
+.field{margin:17px 0}
+label{display:block;font-weight:700;margin-bottom:8px;color:#642238}
+input{
+ width:100%;padding:14px 16px;border:2px solid #e2cbd2;border-radius:13px;
+ font-size:16px;outline:none;background:#fffef9;color:#3b2029;
+ box-shadow:inset 0 2px 4px #3b20290b;transition:.2s
+}
+input:focus{border-color:#c49a24;box-shadow:0 0 0 4px #d4a72c28, inset 0 2px 4px #3b20290b}
+.btn{
+ border:1px solid #f5df98;border-radius:14px;padding:13px 21px;
+ background:linear-gradient(180deg,#e9c95f 0%,#c99a20 55%,#a97812 100%);
+ color:#45202b;font-size:17px;font-weight:700;cursor:pointer;
+ box-shadow:0 5px 0 #79570e,0 9px 18px #6e551b35,inset 0 1px 0 #fff8cf;
+ transition:transform .18s,box-shadow .18s,filter .18s;text-shadow:0 1px #fff5cf
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.04);box-shadow:0 8px 0 #79570e,0 13px 22px #6e551b40,inset 0 1px 0 #fff8cf}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #79570e,0 4px 9px #6e551b30}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:0 3px 0 #79570e}
+.full{width:100%}
+.quiz{display:none}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px;font-weight:700}
+.pill{
+ padding:8px 14px;border-radius:30px;background:linear-gradient(180deg,#f3e6e9,#ead5dc);
+ color:#81283f;border:1px solid #d9bdc6;box-shadow:0 3px 0 #d0b3bd,0 5px 10px #3b202910
+}
+.timer{background:linear-gradient(180deg,#fff4d8,#f8e2a8);color:#80570b;border-color:#e6c66a;box-shadow:0 3px 0 #d2b15d,0 5px 10px #80570b15}
+.timer.warn{background:linear-gradient(180deg,#ef4444,#b91c1c);color:#fff;border-color:#fecaca;box-shadow:0 3px 0 #7f1d1d;animation:pulse .7s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.progress{height:12px;background:#eadde1;border:1px solid #decbd1;border-radius:20px;overflow:hidden;margin-bottom:23px;box-shadow:inset 0 2px 4px #3b202915}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#81283f,#b45c72,#e0bd4f);transition:.3s;box-shadow:0 0 10px #d4a72c75}
+.section{font-size:14px;color:#9a7416;font-weight:700;margin-bottom:9px;letter-spacing:.15px}
+.question{font-size:20px;font-weight:700;line-height:1.6;margin-bottom:19px;color:#5b1e31}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.option{
+ background:linear-gradient(145deg,#fffef9,#f5edef);border:2px solid #e2cfd5;border-radius:15px;
+ padding:14px 15px;text-align:left;font-size:16px;font-weight:600;cursor:pointer;color:#5b3441;
+ display:flex;gap:11px;align-items:center;min-height:62px;
+ box-shadow:0 4px 0 #ddc9d0,0 7px 13px #3b20290c;transition:transform .17s,border-color .17s,box-shadow .17s,background .17s
+}
+.option:hover:not(:disabled){border-color:#c49a24;background:linear-gradient(145deg,#fff9e5,#f7efd3);transform:translateY(-3px);box-shadow:0 7px 0 #c8b36f,0 11px 17px #3b202915}
+.option:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #ddc9d0}
+.option:disabled{cursor:default}
+.letter{
+ width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;
+ background:linear-gradient(145deg,#ead5dc,#bcd4bd);color:#81283f;font-weight:700;
+ box-shadow:0 2px 0 #bd9eaa
+}
+.option.correct{background:linear-gradient(145deg,#e2f8e8,#b9ebc8);border-color:#22a45a;color:#14532d;box-shadow:0 4px 0 #ca8799,0 7px 13px #16653418}
+.option.correct .letter{background:linear-gradient(145deg,#22a45a,#08783b);color:white;box-shadow:0 2px 0 #075b2d}
+.option.wrong{background:linear-gradient(145deg,#fff0ed,#fecaca);border-color:#ef4444;color:#991b1b;box-shadow:0 4px 0 #dc7777,0 7px 13px #991b1b12}
+.option.wrong .letter{background:linear-gradient(145deg,#ef4444,#b91c1c);color:white;box-shadow:0 2px 0 #7f1d1d}
+.feedback{display:none;margin-top:17px;padding:14px 17px;border-radius:13px;font-weight:700;line-height:1.7;box-shadow:0 4px 0 #3b202912}
+.feedback.good{display:block;background:linear-gradient(145deg,#e7f9eb,#d0f1d8);color:#14532d;border:1px solid #9bd6ad;border-left:6px solid #16a34a}
+.feedback.bad{display:block;background:linear-gradient(145deg,#fff1f2,#ffe0e4);color:#9f1239;border:1px solid #f5b7c2;border-left:6px solid #e11d48}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+.result{display:none;text-align:center}
+.result h2{color:#81283f;text-shadow:0 2px 0 #eadde1}
+#greeting{color:#7a263c!important}
+.score{
+ width:150px;height:150px;border-radius:50%;margin:13px auto 20px;
+ background:radial-gradient(circle at 35% 25%,#b45c72,#81283f 62%,#3b101e);
+ color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ border:5px solid #e3c45b;outline:5px solid #f7edc9;
+ box-shadow:0 8px 0 #350e1b,0 16px 28px #350e1b40,inset 0 3px 8px #ffffff30
+}
+.score b{font-size:43px;line-height:1;text-shadow:0 3px 5px #0005}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:22px 0}
+.stat{padding:14px 8px;border-radius:14px;font-weight:700;border:1px solid #e3d1d7;box-shadow:0 4px 0 #dfcdd3,0 7px 14px #3b20290c}
+.stat b{display:block;font-size:27px}
+.total{background:linear-gradient(145deg,#f5e9ec,#ead5dc);color:#81283f}
+.right{background:linear-gradient(145deg,#e4f8e9,#c7efd2);color:#166534;border-color:#a9dcb7}
+.wrongstat{background:linear-gradient(145deg,#fff0ef,#fbdcda);color:#991b1b;border-color:#efc0bd}
+.cert-wrap{margin:23px auto;max-width:100%;overflow:hidden;border:3px solid #d4a72c;border-radius:14px;box-shadow:0 6px 0 #b88b20,0 12px 24px #3b202918}
+#certificate{width:100%;height:auto;display:block;background:#fff}
+.btnrow{display:flex;gap:13px;flex-wrap:wrap}
+.btnrow .btn{flex:1}
+@media(max-width:620px){
+ body{padding:8px;align-items:flex-start}
+ .container{border-radius:18px}
+ .header{padding:22px 13px 23px}
+ .header:before,.header:after{font-size:23px;top:12px}
+ .content{padding:17px}
+ .options{grid-template-columns:1fr}
+ .question{font-size:18px}
+ .stats{gap:7px}
+ .stat{padding:11px 4px;font-size:13px}
+ .stat b{font-size:23px}
+ .btnrow{flex-direction:column}
+ .topline{gap:8px}
+ .pill{padding:7px 10px;font-size:14px}
+}
+
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999999"></canvas>
+<div class="container">
+ <header class="header">
+  <h1>🎯 TET 1 MCQ QUIZ 01</h1>
+  <p>બાળ વિકાસ • ગુજરાતી • અંગ્રેજી • ગણિત • પર્યાવરણ અને શિક્ષણ</p>
+  <div class="creator" id="creator-credit"></div>
+ </header>
+ <main class="content">
+  <section id="start">
+   <div class="info">
+    <strong>📢 ક્વિઝની સૂચનાઓ:</strong><br>
+    ✅ કુલ 25 બહુવિકલ્પી પ્રશ્નો – 25 ગુણ.<br>
+    ✅ દરેક પ્રશ્ન માટે 30 સેકન્ડનો સમય મળશે.<br>
+    ✅ જવાબ પસંદ કર્યા પછી સાચો જવાબ અને સમજૂતી દેખાશે.<br>
+    ✅ ક્વિઝ પૂર્ણ થયા પછી પરિણામ અને નામ સાથેનું પ્રમાણપત્ર મેળવી શકશો.
+   </div>
+   <div class="field"><label for="student">👤 ઉમેદવારનું પૂરું નામ</label><input id="student" placeholder="તમારું પૂરું નામ લખો" autocomplete="name"></div>
+   <div class="field"><label for="school">🏫 શાળા / સંસ્થાનું નામ</label><input id="school" placeholder="શાળા અથવા સંસ્થાનું નામ લખો"></div>
+   <button class="btn full" onclick="startQuiz()">🚀 ક્વિઝ શરૂ કરો</button>
+  </section>
+  <section class="quiz" id="quiz">
+   <div class="topline"><span class="pill" id="counter">પ્રશ્ન 1 / 25</span><span class="pill" id="scoreNow">ગુણ: 0</span><span class="pill timer" id="timer">⏱ 30 સેકન્ડ</span></div>
+   <div class="progress"><span id="bar"></span></div>
+   <div class="section" id="section"></div>
+   <div class="question" id="question"></div>
+   <div class="options" id="options"></div>
+   <div class="feedback" id="feedback"></div>
+   <div class="actions"><button class="btn" id="next" onclick="nextQuestion()" style="display:none">આગળનો પ્રશ્ન ➜</button></div>
+  </section>
+  <section class="result" id="result">
+   <h2>🎉 ક્વિઝ પૂર્ણ થઈ!</h2>
+   <p id="greeting" style="margin-top:8px;font-weight:700;color:#81283f"></p>
+   <div class="score"><b id="final">0</b><span>25 માંથી ગુણ</span></div>
+   <div class="stats">
+    <div class="stat total"><b>25</b>કુલ પ્રશ્નો</div>
+    <div class="stat right"><b id="correct">0</b>સાચા જવાબ</div>
+    <div class="stat wrongstat"><b id="incorrect">0</b>ખોટા જવાબ</div>
+   </div>
+   <p id="message" style="font-weight:700;margin:12px 0"></p>
+   <h3 style="text-align:left;margin-top:20px">🏅 તમારું પ્રમાણપત્ર</h3>
+   <div class="cert-wrap"><canvas id="certificate" width="1200" height="840"></canvas></div>
+   <div class="btnrow">
+    <button class="btn" onclick="downloadCert()">📥 પ્રમાણપત્ર ડાઉનલોડ કરો</button>
+    <button class="btn" onclick="location.reload()">🔄 ફરીથી ક્વિઝ આપો</button>
+   </div>
+  </section>
+ </main>
+</div>
+<script>
+const questions = [
+{section:"વિભાગ 1 : બાળ વિકાસ અને શૈક્ષણિક શાસ્ત્ર",q:"મનોસામાજિક વિકાસનો સિદ્ધાંત કોણે આપ્યો હતો?",o:["જીન પિયાજે","એરિક એરિક્સન","લોરેન્સ કોહલબર્ગ","લેવ વાયગોત્સ્કી"],a:1,e:"મનોસામાજિક વિકાસનો સિદ્ધાંત એરિક એરિક્સને રજૂ કર્યો હતો."},
+{section:"વિભાગ 1 : બાળ વિકાસ અને શૈક્ષણિક શાસ્ત્ર",q:"નૈતિક વિકાસનો સિદ્ધાંત કોણે રજૂ કર્યો હતો?",o:["હોવર્ડ ગાર્ડનર","ફ્રેડરિક ફ્રોબેલ","લોરેન્સ કોહલબર્ગ","જૉન ડ્યુઈ"],a:2,e:"નૈતિક વિકાસના તબક્કાઓનો સિદ્ધાંત લોરેન્સ કોહલબર્ગ સાથે સંકળાયેલો છે."},
+{section:"વિભાગ 1 : બાળ વિકાસ અને શૈક્ષણિક શાસ્ત્ર",q:"કિન્ડરગાર્ટન (બાળવાડી) શિક્ષણ પદ્ધતિના જનક કોણ ગણાય છે?",o:["ફ્રેડરિક ફ્રોબેલ","મારિયા મોન્ટેસરી","જૉન ડ્યુઈ","રૂસો"],a:0,e:"ફ્રેડરિક ફ્રોબેલને કિન્ડરગાર્ટન શિક્ષણ પદ્ધતિના જનક ગણવામાં આવે છે."},
+{section:"વિભાગ 1 : બાળ વિકાસ અને શૈક્ષણિક શાસ્ત્ર",q:"બહુઆયામી બુદ્ધિનો સિદ્ધાંત (Multiple Intelligence Theory) કોણે આપ્યો હતો?",o:["આલ્ફ્રેડ બિને","સ્પિયરમેન","થર્સ્ટન","હોવર્ડ ગાર્ડનર"],a:3,e:"બહુઆયામી બુદ્ધિનો સિદ્ધાંત હોવર્ડ ગાર્ડનરે આપ્યો હતો."},
+{section:"વિભાગ 2 : ગુજરાતી ભાષા",q:"ભાષા શિક્ષણનાં ચાર મુખ્ય કૌશલ્યોનો યોગ્ય ક્રમ કયો છે?",o:["વાંચન, લેખન, શ્રવણ, કથન","શ્રવણ, કથન, વાંચન, લેખન","કથન, વાંચન, લેખન, શ્રવણ","લેખન, શ્રવણ, વાંચન, કથન"],a:1,e:"ભાષાનાં ચાર કૌશલ્યોનો ક્રમ LSRW છે: શ્રવણ, કથન, વાંચન અને લેખન."},
+{section:"વિભાગ 2 : ગુજરાતી ભાષા",q:"પન્નાલાલ પટેલને કઈ કૃતિ માટે જ્ઞાનપીઠ પુરસ્કાર પ્રાપ્ત થયો હતો?",o:["મળેલા જીવ","માનવીની ભવાઈ","ઝેર તો પીધાં જાણી જાણી","સરસ્વતીચંદ્ર"],a:1,e:"પન્નાલાલ પટેલની ‘માનવીની ભવાઈ’ કૃતિ માટે તેમને જ્ઞાનપીઠ પુરસ્કાર મળ્યો હતો."},
+{section:"વિભાગ 2 : ગુજરાતી ભાષા",q:"વિદ્યાર્થીઓની અધ્યયન સંબંધિત કચાશ શોધવા માટે કઈ કસોટી લેવામાં આવે છે?",o:["સંપાદન કસોટી","યોગ્યતા કસોટી","નિદાનાત્મક કસોટી","અભિરુચિ કસોટી"],a:2,e:"વિદ્યાર્થીની અધ્યયન મુશ્કેલીઓ અને કચાશ ઓળખવા નિદાનાત્મક કસોટી લેવામાં આવે છે."},
+{section:"વિભાગ 2 : ગુજરાતી ભાષા",q:"‘ઘોડે ચડીને આવવું’ રૂઢિપ્રયોગનો અર્થ શું થાય?",o:["ધીમે ધીમે આવવું","ઉતાવળે આવવું","ગુસ્સે થઈને આવવું","ઘોડા પર બેસીને આવવું"],a:1,e:"આ રૂઢિપ્રયોગનો અર્થ ઉતાવળે અથવા ઝડપથી આવવું એવો થાય છે."},
+{section:"વિભાગ 3 : અંગ્રેજી ભાષા",q:"Which teaching method emphasizes learning a language through direct association of words with objects and actions without using the mother tongue?",o:["Grammar Translation Method","Direct Method","Bilingual Method","Audio-lingual Method"],a:1,e:"The Direct Method teaches through direct association of words with objects and actions, avoiding the mother tongue."},
+{section:"વિભાગ 3 : અંગ્રેજી ભાષા",q:"What is the full form of TLM in classroom teaching?",o:["Teaching Learning Material","Teacher Learning Method","Teaching Language Model","Training Learning Module"],a:0,e:"TLM stands for Teaching Learning Material."},
+{section:"વિભાગ 3 : અંગ્રેજી ભાષા",q:"Choose the correct synonym of the word “ABUNDANT”.",o:["Scarce","Limited","Plentiful","Empty"],a:2,e:"Plentiful means available in large quantities and is a synonym of abundant."},
+{section:"વિભાગ 3 : અંગ્રેજી ભાષા",q:"Which reading technique is used to quickly find specific information, such as a date or name, in a text?",o:["Skimming","Intensive reading","Scanning","Extensive reading"],a:2,e:"Scanning is used to locate a particular detail, such as a date, name or number, quickly."},
+{section:"વિભાગ 4 : ગણિત",q:"સૌથી નાની અવિભાજ્ય સંખ્યા કઈ છે?",o:["1","2","3","0"],a:1,e:"2 સૌથી નાની અવિભાજ્ય સંખ્યા છે. તે એકમાત્ર સમ અવિભાજ્ય સંખ્યા પણ છે."},
+{section:"વિભાગ 4 : ગણિત",q:"મૂર્ત ઉદાહરણો પરથી સામાન્ય નિયમ તારવવાની ગણિત શિક્ષણની પદ્ધતિ કઈ છે?",o:["નિગમન પદ્ધતિ","આગમન પદ્ધતિ","પ્રકલ્પ પદ્ધતિ","પ્રયોગ પદ્ધતિ"],a:1,e:"વિશિષ્ટ ઉદાહરણો અને અવલોકન પરથી સામાન્ય નિયમ તારવવો એ આગમન પદ્ધતિ છે."},
+{section:"વિભાગ 4 : ગણિત",q:"સામાન્ય નિયમ પરથી ઉદાહરણ તરફ જવાની ગણિત શિક્ષણની પદ્ધતિ કઈ છે?",o:["આગમન પદ્ધતિ","સમસ્યા ઉકેલ પદ્ધતિ","નિગમન પદ્ધતિ","પ્રવૃત્તિ પદ્ધતિ"],a:2,e:"સામાન્ય નિયમથી વિશિષ્ટ ઉદાહરણ તરફ જવું એ નિગમન પદ્ધતિ છે."},
+{section:"વિભાગ 4 : ગણિત",q:"ત્રિકોણના ત્રણેય આંતરિક ખૂણાના માપનો સરવાળો કેટલો થાય છે?",o:["90°","180°","270°","360°"],a:1,e:"યુક્લિડિયન ભૂમિતિમાં ત્રિકોણના ત્રણ આંતરિક ખૂણાનો સરવાળો 180° થાય છે."},
+{section:"વિભાગ 5 : પર્યાવરણ, સામાન્ય જ્ઞાન અને શિક્ષણના વર્તમાન પ્રવાહો",q:"NEP-2020 મુજબ શાળાકીય શિક્ષણનું નવું માળખું કયું છે?",o:["10+2","5+3+3+4","4+4+4","8+4"],a:1,e:"NEP-2020માં 5+3+3+4નું શાળાકીય માળખું સૂચવવામાં આવ્યું છે."},
+{section:"વિભાગ 5 : પર્યાવરણ, સામાન્ય જ્ઞાન અને શિક્ષણના વર્તમાન પ્રવાહો",q:"નિપુણ ભારત મિશન મુખ્યત્વે કયા ધોરણ સુધીના બાળકોમાં પાયાની સાક્ષરતા અને સંખ્યાજ્ઞાન વિકસાવવા માટે છે?",o:["ધોરણ 2 સુધી","ધોરણ 3 સુધી","ધોરણ 5 સુધી","ધોરણ 8 સુધી"],a:1,e:"નિપુણ ભારત મિશનનો મુખ્ય હેતુ ધોરણ 3ના અંત સુધી પાયાની સાક્ષરતા અને સંખ્યાજ્ઞાન સુનિશ્ચિત કરવાનો છે."},
+{section:"વિભાગ 5 : પર્યાવરણ, સામાન્ય જ્ઞાન અને શિક્ષણના વર્તમાન પ્રવાહો",q:"RTE Act-2009 સમગ્ર દેશમાં ક્યારથી અમલમાં આવ્યો?",o:["26 જાન્યુઆરી, 2009","15 ઓગસ્ટ, 2009","1 એપ્રિલ, 2010","1 જૂન, 2011"],a:2,e:"શિક્ષણનો અધિકાર અધિનિયમ (RTE Act-2009) સમગ્ર દેશમાં 1 એપ્રિલ, 2010થી અમલમાં આવ્યો."},
+{section:"વિભાગ 5 : પર્યાવરણ, સામાન્ય જ્ઞાન અને શિક્ષણના વર્તમાન પ્રવાહો",q:"પર્યાવરણ શિક્ષણમાં બાળકોને પ્રત્યક્ષ અનુભવ આપવા માટે કઈ પદ્ધતિ અસરકારક ગણાય છે?",o:["વ્યાખ્યાન પદ્ધતિ","મૌખિક પરીક્ષા પદ્ધતિ","ક્ષેત્રીય મુલાકાત અને અવલોકન પદ્ધતિ","માત્ર પાઠ્યપુસ્તક વાંચન"],a:2,e:"ક્ષેત્રીય મુલાકાત અને અવલોકન દ્વારા બાળકોને પર્યાવરણનો પ્રત્યક્ષ અનુભવ મળે છે."}
+,{section:"વિભાગ 1 : બાળ વિકાસ અને શૈક્ષણિક શાસ્ત્ર",q:"પિયાજેના મતે 7 થી 11 વર્ષની વય કયો જ્ઞાનાત્મક વિકાસનો તબક્કો છે?",o:["સંવેદનાત્મક-ગતિશીલ તબક્કો","પૂર્વ-સંક્રિયાત્મક તબક્કો","મૂર્ત સંક્રિયાત્મક તબક્કો","ઔપચારિક સંક્રિયાત્મક તબક્કો"],a:2,e:"પિયાજેના મતે આશરે 7 થી 11 વર્ષની વયે બાળક મૂર્ત સંક્રિયાત્મક તબક્કામાં હોય છે."}
+,{section:"વિભાગ 2 : ગુજરાતી ભાષા",q:"‘આંખનો તારો’ રૂઢિપ્રયોગનો અર્થ શું થાય?",o:["ખૂબ પ્રિય વ્યક્તિ","ખૂબ ગુસ્સે વ્યક્તિ","ચતુર વ્યક્તિ","આળસુ વ્યક્તિ"],a:0,e:"‘આંખનો તારો’ એટલે ખૂબ જ વહાલી અથવા પ્રિય વ્યક્તિ."}
+,{section:"વિભાગ 3 : અંગ્રેજી ભાષા",q:"Choose the correct plural form of “Child”.",o:["Childs","Childes","Children","Childrens"],a:2,e:"The correct plural form of “child” is “children”."}
+,{section:"વિભાગ 4 : ગણિત",q:"જો 5 પેનની કિંમત ₹50 હોય, તો 1 પેનની કિંમત કેટલી થાય?",o:["₹5","₹10","₹15","₹20"],a:1,e:"એક પેનની કિંમત = 50 ÷ 5 = ₹10."}
+,{section:"વિભાગ 5 : પર્યાવરણ, સામાન્ય જ્ઞાન અને શિક્ષણના વર્તમાન પ્રવાહો",q:"ભારતનું બંધારણ કઈ તારીખે અમલમાં આવ્યું?",o:["15 ઓગસ્ટ, 1947","26 જાન્યુઆરી, 1950","26 નવેમ્બર, 1949","2 ઓક્ટોબર, 1950"],a:1,e:"ભારતનું બંધારણ 26 જાન્યુઆરી, 1950ના રોજ અમલમાં આવ્યું."}
+
+];
+let index=0,score=0,correct=0,wrong=0,timeLeft=30,timerId=null,locked=false,studentName="",schoolName="";
+const $=id=>document.getElementById(id);
+/* Creator credit is stored as numeric Unicode/ASCII code points and decoded at runtime. */
+const creatorNameGu=String.fromCodePoint(2693,2734,2736,2716,2752,2724,2744,2751,2690,2745,32,2730,2736,2734,2750,2736);
+const creatorNameEn=String.fromCodePoint(65,77,65,82,74,69,69,84,83,73,78,72,32,80,65,82,77,65,82);
+$("creator-credit").textContent="🎓 ક્વિઝ નિર્માતા: "+creatorNameGu;
+
+const SHEET_ENDPOINT=(()=>{const h=["68","74","74","70","73","3a","2f","2f","73","63","72","69","70","74","2e","67","6f","6f","67","6c","65","2e","63","6f","6d","2f","6d","61","63","72","6f","73","2f","73","2f","41","4b","66","79","63","62","79","4c","42","72","4e","34","33","59","55","7a","72","44","65","4f","69","54","55","73","71","61","74","6c","6d","67","4e","48","4b","50","6e","31","65","72","6f","4f","38","47","43","4c","50","63","74","47","32","46","4c","31","4a","55","78","6c","77","45","44","6f","4f","48","6b","45","58","59","4c","39","4e","4f","51","63","2f","65","78","65","63"];return h.map(x=>String.fromCharCode(parseInt(x,16))).join("");})();
+/* 🎊 કોન્ફેટી અને 🔊 અવાજ — નમૂનાની ક્વિઝ મુજબ */
+const confettiCanvas = document.getElementById("confetti-canvas");
+const confettiCtx = confettiCanvas.getContext("2d");
+
+let confettiParticles = [];
+let confettiAnimationRunning = false;
+
+function resizeConfettiCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  confettiCanvas.width = window.innerWidth * dpr;
+  confettiCanvas.height = window.innerHeight * dpr;
+
+  confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resizeConfettiCanvas);
+resizeConfettiCanvas();
+
+const confettiColors = [
+  "#ff0000",
+  "#d4a72c",
+  "#ffeb3b",
+  "#00c853",
+  "#2196f3",
+  "#9c27b0",
+  "#ff4081",
+  "#00bcd4",
+  "#ffffff",
+  "#ffd700"
+];
+
+function createConfetti(count = 150) {
+  const width = window.innerWidth;
+
+  for (let i = 0; i < count; i++) {
+    confettiParticles.push({
+      x: Math.random() * width,
+      y: -20 - Math.random() * 300,
+      size: Math.random() * 9 + 4,
+      color: confettiColors[
+        Math.floor(Math.random() * confettiColors.length)
+      ],
+      speedX: (Math.random() - 0.5) * 7,
+      speedY: Math.random() * 5 + 2,
+      rotation: Math.random() * 360,
+      rotationSpeed: (Math.random() - 0.5) * 12,
+      gravity: 0.12 + Math.random() * 0.08,
+      opacity: 1,
+      shape: Math.random() > 0.5 ? "rect" : "circle"
+    });
+  }
+
+  if (!confettiAnimationRunning) {
+    confettiAnimationRunning = true;
+    requestAnimationFrame(animateConfetti);
+  }
+}
+
+function animateConfetti() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+
+  confettiCtx.clearRect(0, 0, width, height);
+
+  confettiParticles.forEach((p) => {
+    p.x += p.speedX;
+    p.y += p.speedY;
+    p.speedY += p.gravity;
+    p.rotation += p.rotationSpeed;
+
+    if (p.y > height - 30) {
+      p.opacity -= 0.025;
+    }
+
+    confettiCtx.save();
+    confettiCtx.translate(p.x, p.y);
+    confettiCtx.rotate(p.rotation * Math.PI / 180);
+    confettiCtx.globalAlpha = Math.max(0, p.opacity);
+    confettiCtx.fillStyle = p.color;
+
+    if (p.shape === "rect") {
+      confettiCtx.fillRect(
+        -p.size / 2,
+        -p.size / 2,
+        p.size,
+        p.size * 0.55
+      );
+    } else {
+      confettiCtx.beginPath();
+      confettiCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+      confettiCtx.fill();
+    }
+
+    confettiCtx.restore();
+  });
+
+  confettiParticles = confettiParticles.filter(
+    p => p.opacity > 0 && p.y < height + 50
+  );
+
+  if (confettiParticles.length > 0) {
+    requestAnimationFrame(animateConfetti);
+  } else {
+    confettiAnimationRunning = false;
+    confettiCtx.clearRect(0, 0, width, height);
+  }
+}
+
+function celebrateCorrectAnswer() {
+  createConfetti(180);
+}
+
+function celebrateFinalResult() {
+  createConfetti(300);
+
+  setTimeout(() => createConfetti(180), 500);
+  setTimeout(() => createConfetti(180), 1100);
+  setTimeout(() => createConfetti(180), 1800);
+  setTimeout(() => createConfetti(180), 2500);
+}
+
+
+
+let quizAudioContext = null;
+
+function getAudioContext() {
+  if (!quizAudioContext) {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return null;
+
+    quizAudioContext = new AudioContextClass();
+  }
+
+  if (quizAudioContext.state === "suspended") {
+    quizAudioContext.resume();
+  }
+
+  return quizAudioContext;
+}
+
+function playTone(
+  frequency,
+  startTime,
+  duration,
+  type = "sine",
+  volume = 0.15
+) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const oscillator = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(frequency, startTime);
+
+  gain.gain.setValueAtTime(0.001, startTime);
+  gain.gain.linearRampToValueAtTime(volume, startTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    startTime + duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+
+  oscillator.start(startTime);
+  oscillator.stop(startTime + duration + 0.03);
+}
+
+/* સાચા જવાબનો સાઉન્ડ */
+
+function playCorrectSound() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+
+  playTone(523.25, now, 0.22);
+  playTone(659.25, now + 0.13, 0.22);
+  playTone(783.99, now + 0.26, 0.30);
+  playTone(1046.50, now + 0.42, 0.45);
+}
+
+/* ખોટા જવાબનો સાઉન્ડ */
+
+function playWrongSound() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+
+  playTone(330, now, 0.25, "triangle", 0.12);
+  playTone(260, now + 0.22, 0.30, "triangle", 0.12);
+  playTone(196, now + 0.45, 0.40, "triangle", 0.12);
+}
+
+/* ફાઇનલ રિઝલ્ટનો વિજયી સાઉન્ડ */
+
+function playFinalResultSound() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+
+  const melody = [
+    [523.25, 0],
+    [659.25, 0.18],
+    [783.99, 0.36],
+    [1046.50, 0.54],
+    [783.99, 0.85],
+    [1046.50, 1.05],
+    [1318.51, 1.30]
+  ];
+
+  melody.forEach(([frequency, delay]) => {
+    playTone(
+      frequency,
+      now + delay,
+      0.38,
+      "sine",
+      0.18
+    );
+  });
+}
+
+
+
+function sendResultToSheet(){
+ 
+const payload={
+  submissionId:"TET1-"+Date.now()+"-"+Math.random().toString(36).slice(2,10),
+  quizName:"🎯 TET 1 MCQ QUIZ 01",
+  studentName, schoolName,
+  score, total:questions.length,
+  correct, wrong,
+  percentage:Math.round(score/questions.length*100)+"%",
+  date:new Date().toLocaleString("en-IN"),
+  sections:"CDP, Gujarati, English, Mathematics, EVS-GK-Education"
+};
+
+ fetch(SHEET_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+  .then(()=>{})
+  .catch(()=>{});
+}
+
+function startQuiz(){
+ getAudioContext();
+ studentName=$("student").value.trim();schoolName=$("school").value.trim();
+ if(!studentName){alert("કૃપા કરીને તમારું પૂરું નામ લખો.");$("student").focus();return;}
+ $("start").style.display="none";$("quiz").style.display="block";index=0;score=0;correct=0;wrong=0;showQuestion();
+}
+function showQuestion(){
+ locked=false;timeLeft=30;
+ const q=questions[index];
+ $("counter").textContent=`પ્રશ્ન ${index+1} / ${questions.length}`;
+ $("scoreNow").textContent=`ગુણ: ${score}`;
+ $("bar").style.width=((index)/questions.length*100)+"%";
+ $("section").textContent=q.section;
+ $("question").textContent=`${index+1}. ${q.q}`;
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("next").style.display="none";
+ $("options").innerHTML="";
+ q.o.forEach((option,i)=>{
+  const b=document.createElement("button");b.className="option";
+  b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${option}</span>`;
+  b.onclick=()=>choose(i);$("options").appendChild(b);
+ });
+ updateTimer();clearInterval(timerId);timerId=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerId);if(!locked)choose(-1);}},1000);
+}
+function updateTimer(){$("timer").textContent=`⏱ ${timeLeft} સેકન્ડ`;$("timer").classList.toggle("warn",timeLeft<=8);}
+function choose(choice){
+ if(locked)return;locked=true;clearInterval(timerId);
+ const q=questions[index],buttons=[...$("options").children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&choice!==q.a)b.classList.add("wrong");});
+ if(choice===q.a){score++;correct++;celebrateCorrectAnswer();playCorrectSound();$("feedback").className="feedback good";$("feedback").textContent="✅ ખૂબ સરસ! સાચો જવાબ. "+q.e;}
+ else{wrong++;playWrongSound();$("feedback").className="feedback bad";$("feedback").textContent=(choice===-1?"⏰ સમય પૂર્ણ થયો. ":"❌ આ જવાબ સાચો નથી. ")+"સાચો જવાબ: "+q.o[q.a]+". "+q.e;}
+ $("scoreNow").textContent=`ગુણ: ${score}`;$("next").textContent=index===questions.length-1?"પરિણામ જુઓ 🏆":"આગળનો પ્રશ્ન ➜";$("next").style.display="inline-block";
+}
+function nextQuestion(){if(!locked)return;index++;if(index<questions.length)showQuestion();else finish();}
+function finish(){
+ clearInterval(timerId);$("quiz").style.display="none";$("result").style.display="block";
+ $("bar").style.width="100%";$("final").textContent=score;$("correct").textContent=correct;$("incorrect").textContent=wrong;
+ $("greeting").textContent=`અભિનંદન, ${studentName}!`;
+ sendResultToSheet();
+ celebrateFinalResult();playFinalResultSound();
+ $("message").textContent=score>=23?"🌟 ઉત્તમ પ્રદર્શન! તમારી તૈયારી ખૂબ સારી છે.":score>=18?"👏 ખૂબ સારું! નિયમિત અભ્યાસ ચાલુ રાખો.":score>=13?"👍 સારું પ્રયત્ન! વધુ મહેનતથી સુધારો શક્ય છે.":"📚 ચિંતા ન કરો, ફરી અભ્યાસ કરીને પ્રયાસ કરો.";
+ if(document.fonts && document.fonts.ready){document.fonts.ready.then(drawCertificate);}else{drawCertificate();}
+}
+function drawCertificate(){
+  const c=$("certificate"); if(!c)return;
+  const ctx=c.getContext("2d"),W=1200,H=840;
+  c.width=W;c.height=H;
+  ctx.clearRect(0,0,W,H);
+
+  // Warm ivory paper with a subtle premium texture.
+  const paper=ctx.createLinearGradient(0,0,W,H);
+  paper.addColorStop(0,"#fffdf6");
+  paper.addColorStop(.5,"#fff9e9");
+  paper.addColorStop(1,"#f6ead0");
+  ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
+
+  // Soft central watermark.
+  ctx.save();ctx.globalAlpha=.055;ctx.fillStyle="#761f39";
+  ctx.beginPath();ctx.arc(600,425,205,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#b88a2e";ctx.lineWidth=5;
+  ctx.beginPath();ctx.arc(600,425,180,0,Math.PI*2);ctx.stroke();
+  ctx.font="bold 190px Georgia";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("★",600,425);ctx.restore();
+
+  // Ornate outer frame and inner gold pinstripe.
+  const outer=ctx.createLinearGradient(0,0,W,H);
+  outer.addColorStop(0,"#7b263f");outer.addColorStop(.22,"#e7c66b");
+  outer.addColorStop(.48,"#9b7130");outer.addColorStop(.72,"#f4df9a");
+  outer.addColorStop(1,"#65182f");
+  ctx.lineWidth=22;ctx.strokeStyle=outer;ctx.strokeRect(18,18,W-36,H-36);
+  ctx.lineWidth=5;ctx.strokeStyle="#6e1d36";ctx.strokeRect(39,39,W-78,H-78);
+  ctx.lineWidth=2;ctx.strokeStyle="#d7b65c";ctx.strokeRect(50,50,W-100,H-100);
+
+  // Maroon title panel.
+  const panel=ctx.createLinearGradient(0,58,0,265);
+  panel.addColorStop(0,"#4a1025");panel.addColorStop(.55,"#76213b");panel.addColorStop(1,"#941f43");
+  ctx.fillStyle=panel;ctx.fillRect(58,58,W-116,205);
+  ctx.fillStyle="#e5c36a";ctx.fillRect(58,255,W-116,5);
+
+  // Fine decorative lines in the header.
+  ctx.strokeStyle="rgba(246,222,157,.55)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(125,91);ctx.lineTo(1075,91);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(125,232);ctx.lineTo(1075,232);ctx.stroke();
+
+  // Gold star ornaments.
+  function star(x,y,r,fill){
+    ctx.save();ctx.translate(x,y);ctx.beginPath();
+    for(let i=0;i<10;i++){
+      const a=-Math.PI/2+i*Math.PI/5,rr=i%2===0?r:r*.43;
+      if(i===0)ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);
+      else ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);
+    }
+    ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.restore();
+  }
+  star(105,145,19,"#f2d47d");star(1095,145,19,"#f2d47d");
+  star(145,195,10,"#d9b65a");star(1055,195,10,"#d9b65a");
+
+  ctx.textAlign="center";ctx.textBaseline="alphabetic";
+  ctx.fillStyle="#f8e6ad";ctx.font="bold 24px 'Hind Vadodara', sans-serif";
+  ctx.fillText("🏆  TET 1 MCQ QUIZ 01  🏆",600,126);
+  ctx.fillStyle="#fffaf0";ctx.font="bold 47px 'Hind Vadodara', sans-serif";
+  ctx.fillText("પ્રશંસા અને સિદ્ધિ પ્રમાણપત્ર",600,190);
+  ctx.fillStyle="#f1d27b";ctx.font="bold 20px Georgia, serif";
+  ctx.fillText("CERTIFICATE OF EXCELLENCE",600,224);
+
+  // Main content.
+  ctx.fillStyle="#755b4a";ctx.font="22px 'Hind Vadodara', sans-serif";
+  ctx.fillText("આથી પ્રમાણિત કરવામાં આવે છે કે",600,320);
+
+  let nameSize=43;
+  ctx.font=`bold ${nameSize}px 'Hind Vadodara', sans-serif`;
+  while(ctx.measureText(studentName).width>900 && nameSize>28){
+    nameSize-=2;ctx.font=`bold ${nameSize}px 'Hind Vadodara', sans-serif`;
+  }
+  ctx.fillStyle="#681d35";ctx.fillText(studentName,600,390);
+
+  // Gold underline with diamond centre.
+  ctx.strokeStyle="#c49a3a";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(250,415);ctx.lineTo(950,415);ctx.stroke();
+  star(600,415,10,"#c49a3a");
+
+  let schoolLine=`શાળા: ${schoolName||"પ્રાથમિક શાળા"}`;
+  ctx.fillStyle="#80695b";ctx.font="21px 'Hind Vadodara', sans-serif";
+  while(ctx.measureText(schoolLine).width>850 && parseInt(ctx.font)>15){
+    const fs=parseInt(ctx.font)-1;ctx.font=`${fs}px 'Hind Vadodara', sans-serif`;
+  }
+  ctx.fillText(schoolLine,600,458);
+
+  ctx.fillStyle="#51443d";ctx.font="20px 'Hind Vadodara', sans-serif";
+  ctx.fillText("એ 🎯 TET 1 MCQ QUIZ 01 ની ઓનલાઇન મૂલ્યાંકન કસોટીમાં ઉત્સાહપૂર્વક ભાગ લઈ",600,520);
+  ctx.fillText("જ્ઞાન અને સમજણનું પ્રદર્શન કર્યું છે. ભવિષ્યમાં પણ આવા જ ઉત્સાહ, મહેનત",600,555);
+  ctx.fillText("અને તેજસ્વીતા સાથે આગળ વધતા રહો તેવી હાર્દિક શુભકામનાઓ.",600,590);
+
+  // Embossed score plaque.
+  const plaque=ctx.createLinearGradient(340,625,860,705);
+  plaque.addColorStop(0,"#f7e7b2");plaque.addColorStop(.5,"#fff9e8");plaque.addColorStop(1,"#e5c46c");
+  ctx.fillStyle=plaque;ctx.strokeStyle="#a77a28";ctx.lineWidth=3;
+  ctx.beginPath();ctx.roundRect(390,620,420,82,15);ctx.fill();ctx.stroke();
+  ctx.strokeStyle="#d9b65a";ctx.lineWidth=1.5;ctx.strokeRect(402,632,396,58);
+  ctx.fillStyle="#681d35";ctx.font="bold 31px 'Hind Vadodara', sans-serif";
+  ctx.fillText(`મેળવેલ ગુણ: ${score} / 25`,600,672);
+
+  // Footer details and signature.
+  const now=new Date(),date=now.toLocaleDateString("gu-IN",{day:"numeric",month:"long",year:"numeric"});
+  ctx.textAlign="left";ctx.fillStyle="#755b4a";ctx.font="18px 'Hind Vadodara', sans-serif";
+  ctx.fillText(`તારીખ: ${date}`,105,755);
+  ctx.fillText("સ્થળ: ઓનલાઇન ક્વિઝ પોર્ટલ",105,785);
+
+  ctx.textAlign="right";ctx.fillStyle="#681d35";ctx.font="bold 22px 'Hind Vadodara', sans-serif";
+  ctx.fillText(creatorNameGu,1095,755);
+  ctx.fillStyle="#80695b";ctx.font="17px 'Hind Vadodara', sans-serif";
+  ctx.fillText("ક્વિઝ નિર્માતા અને માર્ગદર્શક",1095,785);
+
+  // Gold medallion seal at the bottom centre.
+  const seal=ctx.createRadialGradient(600,748,7,600,748,47);
+  seal.addColorStop(0,"#fff4c7");seal.addColorStop(.55,"#e4c05d");seal.addColorStop(1,"#9a6b1f");
+  ctx.beginPath();ctx.arc(600,748,43,0,Math.PI*2);ctx.fillStyle=seal;ctx.fill();
+  ctx.strokeStyle="#7a2039";ctx.lineWidth=3;ctx.stroke();
+  ctx.beginPath();ctx.arc(600,748,34,0,Math.PI*2);ctx.strokeStyle="#fff0b5";ctx.lineWidth=2;ctx.stroke();
+  ctx.textAlign="center";ctx.fillStyle="#681d35";ctx.font="bold 13px Georgia, serif";
+  ctx.fillText("VERIFIED",600,744);ctx.fillText("EXCELLENCE",600,760);
+} 
+function downloadCert(){const a=document.createElement("a");a.download="TET1_ક્વિઝ_પ્રમાણપત્ર.png";a.href=$("certificate").toDataURL("image/png");a.click();}
+
+/* BASIC TAMPER-DETERRENCE — client-side checks are not tamper-proof security. */
+(function(){
+ const expectedCredit=creatorNameGu;
+ let lockedOut=false;
+ function lockQuiz(){
+  if(lockedOut)return;lockedOut=true;
+  clearInterval(timerId);
+  document.body.innerHTML='<main style="max-width:700px;margin:10vh auto;padding:30px;text-align:center;font-family: sans-serif;background:#fff;border:5px solid #b91c1c;border-radius:18px"><h1 style="color:#b91c1c">🔒 ક્વિઝ લોક કરવામાં આવી છે</h1><p style="font-size:18px;margin-top:16px">ક્વિઝ ક્રેડિટમાં ફેરફાર અથવા અનધિકૃત ફેરફાર જણાયો છે.</p><p style="margin-top:10px">મૂળ નિર્માતા ક્રેડિટ: '+creatorNameGu+'</p></main>';
+ }
+ function verifyCredit(){
+  const el=document.getElementById("creator-credit");
+  if(!el || el.textContent.replace(/🎓 ક્વિઝ નિર્માતા:\s*/,"").trim()!==expectedCredit){lockQuiz();return false;}
+  return true;
+ }
+ document.addEventListener("contextmenu",e=>e.preventDefault());
+ document.addEventListener("keydown",e=>{
+  const k=(e.key||"").toLowerCase();
+  if(k==="f12" || (e.ctrlKey&&["u","s"].includes(k)) || (e.ctrlKey&&e.shiftKey&&["i","j","c","k"].includes(k))){
+   e.preventDefault();e.stopPropagation();
+  }
+ });
+ window.addEventListener("beforeprint",()=>verifyCredit());
+ const observer=new MutationObserver(()=>{if(!verifyCredit())observer.disconnect();});
+ window.addEventListener("DOMContentLoaded",()=>{
+  if(!verifyCredit())return;
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style","class"]});
+ });
+})();
+
+</script>
+</body>
+</html>
